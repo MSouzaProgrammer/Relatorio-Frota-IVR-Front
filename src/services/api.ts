@@ -1,5 +1,9 @@
 
-const API_URL = "frota-ivr-api.msouza.dev.br";
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
+
+if (!API_URL) {
+  throw new Error("VITE_API_URL não foi configurada.");
+}
 
 async function api<T>(
   endpoint: string,
