@@ -1,5 +1,5 @@
 
-const API_URL = "";
+const API_URL = "frota-ivr-api.msouza.dev.br";
 
 async function api<T>(
   endpoint: string,
