@@ -397,15 +397,6 @@ function criarCabecalhoFilial(
   aplicarFilial(sheet.getRow(linha), quantidadeColunas);
 }
 
-function limparLinha(
-  sheet: ExcelJS.Worksheet,
-  linha: number,
-  quantidadeColunas: number,
-) {
-  for (let coluna = 1; coluna <= quantidadeColunas; coluna++) {
-    sheet.getCell(linha, coluna).value = null;
-  }
-}
 
 /* =========================================================
    ABA COMBUSTÍVEL
@@ -854,8 +845,8 @@ function criarAbaGeral(
   pneus: Manutencao[],
   lavagens: Manutencao[],
   manutencoes: Manutencao[],
-  dataInicial: string,
-  dataFinal: string,
+  _dataInicial: string,
+  _dataFinal: string,
 ) {
   const sheet = workbook.addWorksheet("GERAL");
 

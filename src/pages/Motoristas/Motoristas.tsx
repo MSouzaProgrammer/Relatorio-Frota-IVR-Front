@@ -34,10 +34,10 @@ export default function Motoristas() {
 
   const [limite, setLimite] = useState(10);
 
-  const [motoristaSelecionado, setMotoristaSelecionado] =
+  const [, setMotoristaSelecionado] =
     useState<Motorista | null>(null);
 
-  const [modalAberto, setModalAberto] = useState(false);
+  const [, setModalAberto] = useState(false);
 
   const [carregando, setCarregando] = useState(true);
 

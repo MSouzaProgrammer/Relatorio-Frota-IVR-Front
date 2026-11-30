@@ -1,6 +1,4 @@
 import {
-  Filter,
-  Download,
   Trash2,
   Pencil,
 } from "lucide-react";
@@ -54,12 +52,12 @@ interface Manutencao {
 
 function Manutencao() {
   const [
-    modalAberto,
+    ,
     setModalAberto,
   ] = useState(false);
 
   const [
-    manutencaoEditando,
+    ,
     setManutencaoEditando,
   ] = useState<Manutencao | null>(
     null
@@ -177,14 +175,6 @@ function Manutencao() {
     }
   }
 
-  function abrirNovo() {
-    setManutencaoEditando(
-      null
-    );
-
-    setModalAberto(true);
-  }
-
   function abrirEdicao(
     registro: Manutencao
   ) {
@@ -193,14 +183,6 @@ function Manutencao() {
     );
 
     setModalAberto(true);
-  }
-
-  function fecharModal() {
-    setModalAberto(false);
-
-    setManutencaoEditando(
-      null
-    );
   }
 
   async function excluirManutencao(

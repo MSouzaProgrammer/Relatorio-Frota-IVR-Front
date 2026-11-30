@@ -35,10 +35,10 @@ export default function Veiculos() {
   const [limite, setLimite] =
     useState(10);
 
-  const [modalAberto, setModalAberto] =
+  const [, setModalAberto] =
     useState(false);
 
-  const [veiculoSelecionado, setVeiculoSelecionado] =
+  const [, setVeiculoSelecionado] =
     useState<Veiculo | null>(null);
 
   const [carregando, setCarregando] =
