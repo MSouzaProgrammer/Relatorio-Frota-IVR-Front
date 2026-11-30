@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 
 import api from "../../services/api";
-import BotaoVeiculos from "./botaoVeiculos";
 import Paginacao from "../../components/Paginacao";
 
 interface Veiculo {
@@ -907,28 +906,6 @@ export default function Veiculos() {
         )}
 
       </div>
-
-      {/* MODAL */}
-
-      {modalAberto && (
-
-        <BotaoVeiculos
-          veiculoSelecionado={
-            veiculoSelecionado
-          }
-          onFechar={() => {
-            setModalAberto(false);
-            setVeiculoSelecionado(
-              null
-            );
-          }}
-          onSalvo={() => {
-            carregarVeiculos();
-          }}
-        />
-
-      )}
-
     </div>
   );
 }

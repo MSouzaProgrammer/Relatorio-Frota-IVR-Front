@@ -1,18 +1,27 @@
-const API_URL = "http://192.168.30.16:8080";
+
+const API_URL = "";
 
 async function api<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
+  const headers = new Headers(options.headers);
+
+  if (!headers.has("Content-Type") && options.body) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  // Não envia token antigo nas rotas públicas de autenticação.
+  const rotaPublica =
+    endpoint === "/auth/login" ||
+    endpoint === "/auth/register";
 
   const token = sessionStorage.getItem("token");
 
-  const headers = new Headers(options.headers);
-
-  headers.set("Content-Type", "application/json");
-
-  if (token) {
+  if (!rotaPublica && token) {
     headers.set("Authorization", `Bearer ${token}`);
+  } else {
+    headers.delete("Authorization");
   }
 
   const response = await fetch(`${API_URL}${endpoint}`, {
@@ -28,9 +37,11 @@ async function api<T>(
 
       if (erro?.message) {
         mensagem = erro.message;
+      } else if (erro?.error) {
+        mensagem = erro.error;
       }
     } catch {
-      // resposta sem JSON
+      // A resposta não contém JSON.
     }
 
     throw new Error(mensagem);
@@ -46,7 +57,7 @@ async function api<T>(
     return undefined as T;
   }
 
-  return JSON.parse(texto);
+  return JSON.parse(texto) as T;
 }
 
 export default api;

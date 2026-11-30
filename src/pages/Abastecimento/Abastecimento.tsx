@@ -1,8 +1,5 @@
 import {
-  Filter,
-  Download,
   Trash2,
-  Pencil,
 } from "lucide-react";
 
 import {
@@ -45,18 +42,7 @@ interface Abastecimento {
 }
 
 function Abastecimento() {
-  const [
-    modalAberto,
-    setModalAberto,
-  ] = useState(false);
-
-  const [
-    abastecimentoEditando,
-    setAbastecimentoEditando,
-  ] = useState<Abastecimento | null>(
-    null
-  );
-
+  
   const [
     pagina,
     setPagina,
@@ -162,32 +148,6 @@ function Abastecimento() {
     } finally {
       setCarregando(false);
     }
-  }
-
-  function abrirNovo() {
-    setAbastecimentoEditando(
-      null
-    );
-
-    setModalAberto(true);
-  }
-
-  function abrirEdicao(
-    registro: Abastecimento
-  ) {
-    setAbastecimentoEditando(
-      registro
-    );
-
-    setModalAberto(true);
-  }
-
-  function fecharModal() {
-    setModalAberto(false);
-
-    setAbastecimentoEditando(
-      null
-    );
   }
 
   async function excluirAbastecimento(
@@ -569,22 +529,6 @@ function Abastecimento() {
                     </span>
 
                     <span className="flex justify-center gap-1">
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          abrirEdicao(
-                            registro
-                          )
-                        }
-                        className="p-2 rounded-md text-blue-600 hover:bg-blue-50 cursor-pointer"
-                        title="Editar abastecimento"
-                      >
-                        <Pencil
-                          size={17}
-                        />
-                      </button>
-
                       <button
                         type="button"
                         onClick={() =>

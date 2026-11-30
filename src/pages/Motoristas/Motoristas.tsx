@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 import api from "../../services/api";
-import BotaoMotorista from "./BotaoMotorista";
 import Paginacao from "../../components/Paginacao";
 
 interface Motorista {
@@ -859,26 +858,6 @@ export default function Motoristas() {
         )}
 
       </div>
-
-      {modalAberto && (
-
-        <BotaoMotorista
-          motorista={
-            motoristaSelecionado
-          }
-          onFechar={() => {
-            setModalAberto(false);
-            setMotoristaSelecionado(
-              null
-            );
-          }}
-          onSalvo={() => {
-            carregarMotoristas();
-          }}
-        />
-
-      )}
-
     </div>
   );
 }
